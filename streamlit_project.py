@@ -277,7 +277,7 @@ def predictLocalGame(homeTeam, awayTeam, model, elo=False, minute=True, specific
   else:
     if optionMenu1 == "Serie A":
         # df = pd.read_csv('datasets/seriea_joined_new.csv')
-        df = pd.read_csv('datasets/sofascore/seriea_2126.csv')
+        df = pd.read_csv('datasets/sofascore/eloWorld/seriea_2126.csv')
         df = df.drop(columns=['Unnamed: 0'])
     elif optionMenu1 == "Premier League":
         df = pd.read_csv('datasets/bpl_joined_id.csv')
@@ -846,6 +846,9 @@ def plotShap(shapValues, elo, shot, predicted_xg):
             )
 
 
+        # buf = io.BytesIO()
+        # fig.savefig(buf, format="png", transparent=True, dpi=300)
+        # st.image(buf)
         st.pyplot(
             fig,
             transparent=True
@@ -863,7 +866,7 @@ def showShots():
         if optionMenu1 == "Serie A":
             # df = pd.read_csv('datasets/seriea_joined_new.csv')
             # df = pd.read_csv('datasets/sofascore/seriea_2425.csv')
-            df = pd.read_csv('datasets/sofascore/seriea_2126.csv')
+            df = pd.read_csv('datasets/sofascore/eloWorld/seriea_2126.csv')
             if 'Unnamed: 0' in df.columns:
                 df = df.drop(columns=['Unnamed: 0'])
             # st.dataframe(df)
